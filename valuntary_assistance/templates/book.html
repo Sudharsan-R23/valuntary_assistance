@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Volunteer Assistance</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="../static/assets/img/favicon.png" rel="icon">
+  <link href="../static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="../static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="../static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="../static/assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: FlexStart
+  * Template URL: https://bootstrapmade.com/flexstart-bootstrap-startup-template/
+  * Updated: Nov 01 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+  <style>
+     body {
+            background-color: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+        }
+        .search-bar {
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        .volunteer-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+    background: #fff;
+    height: auto; /* Allow dynamic height */
+    min-height: 300px; /* Reduce this value to decrease height */
+    max-height: 550px; 
+}
+
+.volunteer-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Circular Profile Image */
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 10px;
+    border: 4px solid #ff6600;
+}
+
+/* Custom Button */
+.btn-custom {
+    background-color: #ff6600;
+    color: white;
+    font-weight: bold;
+    border-radius: 25px;
+    padding: 10px 20px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-custom:hover {
+    background-color: #cc5500;
+    transform: scale(1.1);
+}
+
+/* Icon Styling */
+.card-body p i {
+    margin-right: 5px;
+}
+
+/* Task Input Field */
+.task-input {
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+.task-input:focus {
+    border-color: #ff6600;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+}
+.card-img-top {
+    height: 120px; /* Reduce image height */
+    object-fit: cover;
+}
+.card-body {
+    padding: 8px; /* Reduce padding */
+}
+
+  </style>
+ 
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="#" class="logo d-flex align-items-center me-auto">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <img src="../static/assets/img/logo.png" alt="">
+        <h1 class="sitename">Volunteer Assistance</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/r_home">Home<br></a></li>
+          <li><a href="/book" class="active">Book Volunteers</a></li>
+          <li><a href="/view">view</a></li>
+          
+          
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+      <a class="btn-getstarted flex-md-shrink-0" style="background-color: red;" href="/" class="active">Logout</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+        <div class="container mt-4">
+            <h2 class="text-center text-primary">Find and Book Volunteers</h2>
+    
+            <!-- Search Input -->
+            <input type="text" class="form-control search-bar" id="searchInput" placeholder="Search by name, city, or service...">
+    
+            <div class="row mt-4" id="volunteerList">
+                {% for v in data %}
+                <div class="col-md-4 mb-4 volunteer-card-container">
+                    <div class="card volunteer-card text-center">
+                        <div class="card-body">
+                            
+                            <img src="{{ url_for('static', filename='uploads/' + v[11]) }}" 
+                                 class="profile-img shadow-lg" 
+                                 alt="Volunteer">
+                    
+                            <h5 class="card-title mt-2"><strong>{{ v[1] }}</strong></h5>
+                            <p class="card-text"><i class="fas fa-map-marker-alt text-danger"></i> <strong>City:</strong> {{ v[6] }}</p>
+                            <p class="card-text"><i class="fas fa-venus-mars text-info"></i> <strong>Gender:</strong> {{ v[4] }}</p>
+                            <p class="card-text"><i class="fas fa-phone-alt text-success"></i> <strong>Contact:</strong> {{ v[3] }}</p>
+                            <p class="card-text"><i class="fas fa-hand-holding-heart text-warning"></i> <strong>Service:</strong> {{ v[12] }}</p>
+                    
+                            <input type="text" class="form-control task-input mt-3" 
+                                   placeholder="Enter task for volunteer" 
+                                   name="task" style="display: none;">
+                    
+                            <button class="btn btn-custom mt-3 book-now"
+                                    data-volunteer-id="{{ v[0] }}"
+                                    data-volunteer-name="{{ v[1] }}"
+                                    data-service="{{ v[12] }}"
+                                    data-volunteer-username="{{ v[7] }}">
+                                Book Now
+                            </button>
+                            <a href="{{ url_for('review', volunteer_id=v[0]) }}" class="btn btn-outline-info mt-2">
+                              <i class="fas fa-star"></i> View Reviews
+                          </a>
+                        </div>
+                    </div>
+                                                          
+                </div>
+                <!--<div class="col-md-4">
+                  <div class="card shadow-lg border-0">
+                      <div class="card-body text-center">
+                          
+                          <img src="{{ url_for('static', filename='uploads/' + v[11]) }}" 
+                               class="profile-img shadow-sm rounded-circle mb-3" 
+                               alt="Volunteer" width="100" height="100">
+                          
+                          
+                          <h5 class="card-title"><strong>{{ v[1] }}</strong></h5>
+                          <p class="card-text"><i class="fas fa-map-marker-alt text-danger"></i> <strong>City:</strong> {{ v[6] }}</p>
+                          <p class="card-text"><i class="fas fa-venus-mars text-info"></i> <strong>Gender:</strong> {{ v[4] }}</p>
+                          <p class="card-text"><i class="fas fa-phone-alt text-success"></i> <strong>Contact:</strong> {{ v[3] }}</p>
+                          <p class="card-text"><i class="fas fa-hand-holding-heart text-warning"></i> <strong>Service:</strong> {{ v[12] }}</p>
+                          
+                          
+                          <input type="text" class="form-control task-input mt-3" 
+                                 placeholder="Enter task for volunteer" 
+                                 name="task" style="display: none;">
+                          
+                         
+                          <button class="btn btn-primary mt-3 book-now"
+                                  data-volunteer-id="{{ v[0] }}"
+                                  data-volunteer-name="{{ v[1] }}"
+                                  data-service="{{ v[12] }}"
+                                  data-volunteer-username="{{ v[7] }}">
+                              Book Now
+                          </button>
+              
+                          
+                          <a href="{{ url_for('review', volunteer_id=v[0]) }}" class="btn btn-outline-info mt-2">
+                              <i class="fas fa-star"></i> View Reviews
+                          </a>
+                      </div>
+                  </div>
+              </div>-->
+                {% endfor %}
+            </div>
+        </div>
+    
+    
+        <!-- JavaScript for Search and Booking -->
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+    let selectedVolunteerId = null;
+    let selectedService = null;
+
+    // 🔍 Search Functionality
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let filter = this.value.toLowerCase();
+        let cards = document.querySelectorAll(".volunteer-card-container");
+
+        cards.forEach(card => {
+            let name = card.querySelector(".card-title").innerText.toLowerCase();
+            let city = card.querySelectorAll(".card-text")[0].innerText.toLowerCase();
+            let service = card.querySelectorAll(".card-text")[3].innerText.toLowerCase();
+
+            if (name.includes(filter) || city.includes(filter) || service.includes(filter)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+
+});
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".book-now").forEach(button => {
+        button.addEventListener("click", function () {
+            let cardBody = this.closest(".card-body");
+            let taskInput = cardBody.querySelector(".task-input");
+
+            if (this.innerText === "Book Now") {
+                // Show input field and change button text to "Submit"
+                taskInput.style.display = "block";
+                this.innerText = "Submit";
+            } else {
+                // Submit the booking when "Submit" is clicked
+                let volunteerId = this.getAttribute("data-volunteer-id");
+                let service = this.getAttribute("data-service");
+                let volunteerusername = this.getAttribute("data-volunteer-username");
+                let task = taskInput.value.trim();
+
+                if (task !== "") {
+                    fetch("/book_volunteer", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ 
+                            volunteer_id: volunteerId, 
+                            service: service,
+                            volunteer_username: volunteerusername,
+                            task: task
+                            
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert("Booking successful!");
+                        window.location.reload(); // ✅ Reload after booking
+                    })
+                    .catch(error => console.error("Error:", error));
+                } else {
+                    alert("Please enter a task!");
+                }
+            }
+        });
+    });
+});
+
+
+        </script>
+   
+  
+
+    </section><!-- /Hero Section -->
+
+  <footer id="footer" class="footer">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">Volunteer Assistance</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>A108 Adam Street</p>
+            <p>India, NY 535022</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
+            <p><strong>Email:</strong> <span>volunteer@example.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Home</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">About us</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Services</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Terms of service</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Service Heroes</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Helping Hands</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Support Champions</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Empathy Advocates</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Follow Us</h4>
+          <p>Cras fermentum odio eu feugiat lide par naso tierra videa magna derita valies</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">@muthu</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you've purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+        Designed by <a href="#">Volunteer</a> Distributed by <a href=#>Assistance
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="../static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/assets/vendor/php-email-form/validate.js"></script>
+  <script src="../static/assets/vendor/aos/aos.js"></script>
+  <script src="../static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="../static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="../static/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="../static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="../static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="../static/assets/js/main.js"></script>
+
+</body>
+
+</html>
